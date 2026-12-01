@@ -62,6 +62,26 @@ public class BookDatabase {
 
         return matchingBooks;
     }
+
+    /**
+ * Filters books by their reading activity status.
+ *
+ * @param status the activity status to filter by
+ * @return a list of books with the requested status
+ */
+public List<Book> filterByActivityStatus(String status) {
+    Book.validateActivityStatus(status);
+
+    List<Book> matchingBooks = new ArrayList<>();
+
+    for (Book book : books) {
+        if (book.getActivityStatus().equals(status)) {
+            matchingBooks.add(book);
+        }
+    }
+
+    return matchingBooks;
+}
     
     /**
      * Returns all books currently stored in the database.

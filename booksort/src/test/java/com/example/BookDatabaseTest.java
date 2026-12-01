@@ -1,10 +1,10 @@
-
 package com.example;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -49,9 +49,6 @@ class BookDatabaseTest {
         database.addBook(new Book("Dune", "Frank Herbert"));
         database.addBook(new Book("Foundation", "Frank Herbert"));
         database.addBook(new Book("Dune", "Arthur C. Clarke"));
-
-
-
         assertEquals(3, database.getAllBooks().size());
     }
 
@@ -90,5 +87,33 @@ class BookDatabaseTest {
         assertEquals(1, snapshot.size());
         assertEquals(2, database.getAllBooks().size());
     }
-}
 
+    @Test
+    void findsBookByExactTitle() {
+        BookDatabase database = new BookDatabase();
+        Book book = new Book("Dune", "Frank Herbert");
+
+        database.addBook(book);
+
+        assertSame(book, database.findBook("Dune"));
+    }
+
+    @Test
+    void findsBookIgnoringTitleCapitalization() {
+        BookDatabase database = new BookDatabase();
+        Book book = new Book("Dune", "Frank Herbert");
+
+        database.addBook(book);
+
+        assertSame(book, database.findBook("dUnE"));
+    }
+
+    @Test
+    void returnsNullWhenBookTitleDoesNotExist() {
+        BookDatabase database = new BookDatabase();
+
+        database.addBook(new Book("Dune", "Frank Herbert"));
+
+        assertNull(database.findBook("Harry Potter"));
+    }
+}

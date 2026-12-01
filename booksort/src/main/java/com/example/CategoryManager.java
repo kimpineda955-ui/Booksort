@@ -6,9 +6,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+/**
+ * Groups books by reading activity status and provides access to the grouped lists.
+ */
 public class CategoryManager {
     private Map<String, List<Book>> booksByStatus = createEmptyGroups();
 
+    /**
+     * Groups the specified books by activity status and stores the resulting groups.
+     *
+     * @param books the books to group
+     * @return a copy of the grouped books
+     */
     public Map<String, List<Book>> groupByStatus(List<Book> books) {
         Objects.requireNonNull(books, "books cannot be null");
         Map<String, List<Book>> groupedBooks = createEmptyGroups();
@@ -20,6 +29,12 @@ public class CategoryManager {
         return copyGroups(groupedBooks);
     }
 
+    /**
+     * Returns the books in the specified activity status category.
+     *
+     * @param status the activity status to retrieve
+     * @return a copy of the books in that status category
+     */
     public List<Book> getBooksByStatus(String status) {
         Book.validateActivityStatus(status);
         return new ArrayList<>(booksByStatus.get(status));

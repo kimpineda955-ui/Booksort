@@ -5,9 +5,17 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Provides storage and lookup operations for books.
+ */
 public class BookDatabase {
     private final List<Book> books = new ArrayList<>();
 
+    /**
+     * Adds a book to the database.
+     *
+     * @param book the book to add
+     */
     public void addBook(Book book) {
         Book candidate = Objects.requireNonNull(book, "book cannot be null");
         for (Book existingBook : books) {
@@ -20,6 +28,12 @@ public class BookDatabase {
         books.add(candidate);
     }
 
+    /**
+     * Finds a book by title, ignoring letter case.
+     *
+     * @param title the title to search for
+     * @return the matching book, or {@code null} if no match is found
+     */
     public Book findBook(String title) {
         Objects.requireNonNull(title, "title cannot be null");
         for (Book book : books) {
@@ -30,6 +44,11 @@ public class BookDatabase {
         return null;
     }
 
+    /**
+     * Returns all books currently stored in the database.
+     *
+     * @return an unmodifiable list containing all books
+     */
     public List<Book> getAllBooks() {
         return Collections.unmodifiableList(new ArrayList<>(books));
     }

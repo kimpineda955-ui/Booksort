@@ -127,4 +127,50 @@ class BookDatabaseTest {
 
         assertEquals(0, database.searchBooks("Dune").size());
     }
+        @Test
+    void filtersBooksByCompletedStatus() {
+        BookDatabase database = new BookDatabase();
+
+        Book completedBook = new Book("Dune", "Frank Herbert", Book.COMPLETED);
+        database.addBook(completedBook);
+        database.addBook(new Book("The Hobbit", "J.R.R. Tolkien", Book.CURRENTLY_READING));
+
+        List<Book> results = database.filterByActivityStatus(Book.COMPLETED);
+
+        assertEquals(1, results.size());
+        assertSame(completedBook, results.get(0));
+    }
+
+    @Test
+    void filtersBooksByCurrentlyReadingStatus() {
+        BookDatabase database = new BookDatabase();
+
+        Book readingBook = new Book("Dune", "Frank Herbert", Book.CURRENTLY_READING);
+        database.addBook(readingBook);
+        database.addBook(new Book("The Hobbit", "J.R.R. Tolkien", Book.COMPLETED));
+
+        List<Book> results = database.filterByActivityStatus(Book.CURRENTLY_READING);
+
+        assertEquals(1, results.size());
+        assertSame(readingBook, results.get(0));
+    }
+
+    @Test
+    void returnsEmptyListWhenNoBooksHaveRequestedStatus() {
+        BookDatabase database = new BookDatabase();
+
+        database.addBook(new Book("Dune", "Frank Herbert", Book.COMPLETED));
+
+        List<Book> results = database.filterByActivityStatus(Book.WANT_TO_READ);
+
+        assertEquals(0, results.size());
+    }
+
+    @Test
+    void rejectsInvalidActivityStatusWhenFiltering() {
+        BookDatabase database = new BookDatabase();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> database.filterByActivityStatus("Invalid Status"));
+    }
 }

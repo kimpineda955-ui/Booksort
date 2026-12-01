@@ -1,10 +1,10 @@
-
 package com.example;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -49,9 +49,6 @@ class BookDatabaseTest {
         database.addBook(new Book("Dune", "Frank Herbert"));
         database.addBook(new Book("Foundation", "Frank Herbert"));
         database.addBook(new Book("Dune", "Arthur C. Clarke"));
-
-
-
         assertEquals(3, database.getAllBooks().size());
     }
 
@@ -90,5 +87,44 @@ class BookDatabaseTest {
         assertEquals(1, snapshot.size());
         assertEquals(2, database.getAllBooks().size());
     }
-}
+    @Test
+    void findsBooksUsingPartialTitle() {
+        BookDatabase database = new BookDatabase();
+        Book book = new Book("Harry Potter", "J.K. Rowling");
 
+        database.addBook(book);
+
+        assertEquals(1, database.searchBooks("Harry").size());
+        assertSame(book, database.searchBooks("Harry").get(0));
+    }
+
+    @Test
+    void findsMultipleBooksUsingPartialTitle() {
+        BookDatabase database = new BookDatabase();
+
+        database.addBook(new Book("Harry Potter", "J.K. Rowling"));
+        database.addBook(new Book("Harry Potter and the Chamber of Secrets", "J.K. Rowling"));
+        database.addBook(new Book("The Hobbit", "J.R.R. Tolkien"));
+
+        assertEquals(2, database.searchBooks("Harry").size());
+    }
+
+    @Test
+    void partialTitleSearchIgnoresCapitalization() {
+        BookDatabase database = new BookDatabase();
+        Book book = new Book("Harry Potter", "J.K. Rowling");
+
+        database.addBook(book);
+
+        assertSame(book, database.searchBooks("hArRy").get(0));
+    }
+
+    @Test
+    void returnsEmptyListWhenPartialTitleDoesNotMatch() {
+        BookDatabase database = new BookDatabase();
+
+        database.addBook(new Book("Harry Potter", "J.K. Rowling"));
+
+        assertEquals(0, database.searchBooks("Dune").size());
+    }
+}

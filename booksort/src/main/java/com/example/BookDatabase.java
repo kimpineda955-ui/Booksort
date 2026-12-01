@@ -43,7 +43,26 @@ public class BookDatabase {
         }
         return null;
     }
+    /**
+     * Searches for books whose titles contain the search term.
+     *
+     * @param searchTerm the text to search for in book titles
+     * @return a list of books with matching titles
+     */
+    public List<Book> searchBooks(String searchTerm) {
+        Objects.requireNonNull(searchTerm, "searchTerm cannot be null");
 
+        List<Book> matchingBooks = new ArrayList<>();
+
+        for (Book book : books) {
+            if (book.getTitle().toLowerCase().contains(searchTerm.toLowerCase())) {
+                matchingBooks.add(book);
+            }
+        }
+
+        return matchingBooks;
+    }
+    
     /**
      * Returns all books currently stored in the database.
      *

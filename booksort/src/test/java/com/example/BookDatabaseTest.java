@@ -87,33 +87,44 @@ class BookDatabaseTest {
         assertEquals(1, snapshot.size());
         assertEquals(2, database.getAllBooks().size());
     }
-
     @Test
-    void findsBookByExactTitle() {
+    void findsBooksUsingPartialTitle() {
         BookDatabase database = new BookDatabase();
-        Book book = new Book("Dune", "Frank Herbert");
+        Book book = new Book("Harry Potter", "J.K. Rowling");
 
         database.addBook(book);
 
-        assertSame(book, database.findBook("Dune"));
+        assertEquals(1, database.searchBooks("Harry").size());
+        assertSame(book, database.searchBooks("Harry").get(0));
     }
 
     @Test
-    void findsBookIgnoringTitleCapitalization() {
+    void findsMultipleBooksUsingPartialTitle() {
         BookDatabase database = new BookDatabase();
-        Book book = new Book("Dune", "Frank Herbert");
+
+        database.addBook(new Book("Harry Potter", "J.K. Rowling"));
+        database.addBook(new Book("Harry Potter and the Chamber of Secrets", "J.K. Rowling"));
+        database.addBook(new Book("The Hobbit", "J.R.R. Tolkien"));
+
+        assertEquals(2, database.searchBooks("Harry").size());
+    }
+
+    @Test
+    void partialTitleSearchIgnoresCapitalization() {
+        BookDatabase database = new BookDatabase();
+        Book book = new Book("Harry Potter", "J.K. Rowling");
 
         database.addBook(book);
 
-        assertSame(book, database.findBook("dUnE"));
+        assertSame(book, database.searchBooks("hArRy").get(0));
     }
 
     @Test
-    void returnsNullWhenBookTitleDoesNotExist() {
+    void returnsEmptyListWhenPartialTitleDoesNotMatch() {
         BookDatabase database = new BookDatabase();
 
-        database.addBook(new Book("Dune", "Frank Herbert"));
+        database.addBook(new Book("Harry Potter", "J.K. Rowling"));
 
-        assertNull(database.findBook("Harry Potter"));
+        assertEquals(0, database.searchBooks("Dune").size());
     }
 }

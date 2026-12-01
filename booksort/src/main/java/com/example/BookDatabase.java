@@ -9,7 +9,15 @@ public class BookDatabase {
     private final List<Book> books = new ArrayList<>();
 
     public void addBook(Book book) {
-        books.add(Objects.requireNonNull(book, "book cannot be null"));
+        Book candidate = Objects.requireNonNull(book, "book cannot be null");
+        for (Book existingBook : books) {
+            if (existingBook == candidate
+                    || (existingBook.getTitle().equalsIgnoreCase(candidate.getTitle())
+                    && existingBook.getAuthor().equalsIgnoreCase(candidate.getAuthor()))) {
+                return;
+            }
+        }
+        books.add(candidate);
     }
 
     public Book findBook(String title) {

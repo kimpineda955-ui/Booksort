@@ -11,10 +11,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
@@ -315,7 +314,7 @@ public class App extends Application {
         author.setStyle("-fx-font-size: 13px; -fx-text-fill: #758198;");
 
         VBox details = new VBox(5, title, author);
-        HBox row = new HBox(16, details, spacer(), createStatusBadge(book));
+        HBox row = new HBox(16, details, spacer(), createStatusSelector(book));
         row.setAlignment(Pos.CENTER_LEFT);
         row.setPadding(new Insets(14, 16, 14, 16));
         row.setMaxWidth(Double.MAX_VALUE);
@@ -325,44 +324,44 @@ public class App extends Application {
         return row;
     }
 
-    private Label createStatusBadge(Book book) {
+    private ComboBox<String> createStatusSelector(Book book) {
         String status = book.getActivityStatus();
-        String color;
+        ComboBox<String> statusSelector = new ComboBox<>(
+                FXCollections.observableArrayList(Book.getActivityStatuses()));
+        statusSelector.setValue(status);
+        statusSelector.setPrefWidth(175);
+        statusSelector.setStyle(
+                "-fx-background-color: " + statusColor(status) + "; -fx-background-radius: 12px; "
+                        + "-fx-font-size: 12px;");
+        statusSelector.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty ? null : item);
+                setStyle("-fx-text-fill: white; -fx-font-size: 12px;");
+            }
+        });
+        statusSelector.setTooltip(new Tooltip("Change reading status"));
+        statusSelector.setOnAction(event ->
+                updateBookStatus(book, statusSelector.getValue()));
+        return statusSelector;
+    }
+
+    private String statusColor(String status) {
         switch (status) {
             case Book.CURRENTLY_READING:
-                color = "#3b82f6";
-                break;
+                return "#3b82f6";
             case Book.WANT_TO_READ:
-                color = "#f59e0b";
-                break;
+                return "#f59e0b";
             case Book.COMPLETED:
-                color = "#22a06b";
-                break;
+                return "#22a06b";
             case Book.ON_HOLD:
-                color = "#8b5cf6";
-                break;
+                return "#8b5cf6";
             case Book.ABANDONED:
-                color = "#ef6461";
-                break;
+                return "#ef6461";
             default:
                 throw new IllegalArgumentException("Unsupported book status: " + status);
         }
-
-        Label badge = new Label(status);
-        badge.setStyle(
-                "-fx-background-color: " + color + "; -fx-text-fill: white; -fx-font-size: 12px; "
-                        + "-fx-background-radius: 12px; -fx-padding: 6px 10px;");
-        badge.setTooltip(new Tooltip("Click to change reading status"));
-
-        ContextMenu statusMenu = new ContextMenu();
-        for (String availableStatus : Book.getActivityStatuses()) {
-            MenuItem menuItem = new MenuItem(availableStatus);
-            menuItem.setOnAction(event -> updateBookStatus(book, availableStatus));
-            statusMenu.getItems().add(menuItem);
-        }
-        badge.setOnMouseClicked(event ->
-                statusMenu.show(badge, event.getScreenX(), event.getScreenY()));
-        return badge;
     }
 
     private void updateBookStatus(Book book, String status) {

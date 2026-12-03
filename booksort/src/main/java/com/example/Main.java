@@ -1,3 +1,8 @@
+
+/**
+ * Provides the entry point for the BookSort console application.
+ */
+
 package com.example;
 
 import java.util.List;

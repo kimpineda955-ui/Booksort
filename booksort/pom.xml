@@ -45,7 +45,21 @@
                     <testFailureIgnore>false</testFailureIgnore>
                 </configuration>
             </plugin>
-            <plugin>
+
+<plugin>
+    <groupId>org.jacoco</groupId>
+    <artifactId>jacoco-maven-plugin</artifactId>
+    <version>0.8.12</version>
+    <executions>
+        <execution>
+            <id>prepare-agent</id>
+            <goals>
+                <goal>prepare-agent</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+         <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.6</version>
@@ -62,17 +76,35 @@
             </plugin>
         </plugins>
     </build>
-    <reporting>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.6.3</version>
-                <configuration>
-                    <reportOutputDirectory>${project.build.directory}/site</reportOutputDirectory>
-                    <destDir>reports/apidocs</destDir>
-                </configuration>
-            </plugin>
-        </plugins>
-    </reporting>
+<reporting>
+    <plugins>
+        <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <version>0.8.12</version>
+            <configuration>
+    <excludes>
+        <exclude>com/example/App*</exclude>
+        <exclude>com/example/Main*</exclude>
+    </excludes>
+</configuration>
+            <reportSets>
+                <reportSet>
+                    <reports>
+                        <report>report</report>
+                    </reports>
+                </reportSet>
+            </reportSets>
+        </plugin>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.6.3</version>
+            <configuration>
+                <reportOutputDirectory>${project.build.directory}/site</reportOutputDirectory>
+                <destDir>reports/apidocs</destDir>
+            </configuration>
+        </plugin>
+    </plugins>
+</reporting>
 </project>

@@ -1,3 +1,7 @@
+/**
+ * Provides the JavaFX user interface for the BookSort application.
+ */
+
 package com.example;
 
 import javafx.application.Application;

@@ -56,7 +56,7 @@ public class App extends Application {
         }
 
         BorderPane root = new BorderPane();
-        root.setStyle("-fx-background-color: #f5f7fa;");
+        root.setStyle("-fx-background-color: #F5EBDD;");
         root.setTop(createHeader());
         root.setLeft(createSidebar());
         root.setCenter(createMainContent(primaryStage));
@@ -70,11 +70,15 @@ public class App extends Application {
     }
 
     private HBox createHeader() {
-        Label title = new Label("BookSort");
-        title.setStyle("-fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: white;");
+        Label title = new Label("BookSort 🎀");
+        title.setStyle(
+        "-fx-font-family: 'Georgia'; -fx-font-size: 30px; "
+        + "-fx-font-weight: bold; -fx-text-fill: #F5EBDD;");
 
-        Label subtitle = new Label("Your personal reading organizer");
-        subtitle.setStyle("-fx-font-size: 14px; -fx-text-fill: #d5deeb;");
+        Label subtitle = new Label("A little place for all your stories ♡");
+        subtitle.setStyle(
+        "-fx-font-family: 'Georgia'; -fx-font-size: 14px; "
+        + "-fx-text-fill: #E8C5C8;");
 
         VBox branding = new VBox(4, title, subtitle);
         branding.setAlignment(Pos.CENTER_LEFT);
@@ -82,31 +86,36 @@ public class App extends Application {
         HBox header = new HBox(branding);
         header.setAlignment(Pos.CENTER_LEFT);
         header.setPadding(new Insets(20, 32, 20, 32));
-        header.setStyle("-fx-background-color: #172b4d;");
+        header.setStyle(
+        "-fx-background-color: #743F50; "
+        + "-fx-border-color: transparent transparent #D8C8B4 transparent; "
+        + "-fx-border-width: 0 0 2px 0;");
         return header;
     }
 
     private VBox createSidebar() {
         Label heading = new Label("Reading Status");
-        heading.setStyle(
-                "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #24344d;");
+       heading.setStyle(
+        "-fx-font-family: 'Georgia'; -fx-font-size: 18px; "
+        + "-fx-font-weight: bold; -fx-text-fill: #743F50;");
 
-        allBooksButton = createStatusButton("All Books", null, "#64748b");
-        VBox statuses = new VBox(8,
-                allBooksButton,
-                createStatusButton(Book.CURRENTLY_READING, Book.CURRENTLY_READING, "#3b82f6"),
-                createStatusButton(Book.WANT_TO_READ, Book.WANT_TO_READ, "#f59e0b"),
-                createStatusButton(Book.COMPLETED, Book.COMPLETED, "#22a06b"),
-                createStatusButton(Book.ON_HOLD, Book.ON_HOLD, "#8b5cf6"),
-                createStatusButton(Book.ABANDONED, Book.ABANDONED, "#ef6461"));
+    allBooksButton = createStatusButton("All Books", null, "#743F50");
+    VBox statuses = new VBox(8,
+        allBooksButton,
+        createStatusButton(Book.CURRENTLY_READING, Book.CURRENTLY_READING, "#B9878A"),
+        createStatusButton(Book.WANT_TO_READ, Book.WANT_TO_READ, "#D8A6A8"),
+        createStatusButton(Book.COMPLETED, Book.COMPLETED, "#743F50"),
+        createStatusButton(Book.ON_HOLD, Book.ON_HOLD, "#A88B91"),
+        createStatusButton(Book.ABANDONED, Book.ABANDONED, "#8C7777"));
         updateStatusButtonStyles();
 
         VBox sidebar = new VBox(20, heading, statuses);
         sidebar.setPrefWidth(245);
         sidebar.setMinWidth(210);
         sidebar.setPadding(new Insets(28, 20, 28, 24));
-        sidebar.setStyle(
-                "-fx-background-color: #ffffff; -fx-border-color: transparent #e4e9f0 transparent transparent;");
+       sidebar.setStyle(
+        "-fx-background-color: #F5EBDD; "
+        + "-fx-border-color: transparent #D8C8B4 transparent transparent;");
         return sidebar;
     }
 
@@ -143,9 +152,9 @@ public class App extends Application {
     }
 
     private String statusButtonStyle(boolean selected) {
-        String backgroundColor = selected ? "#edf2f8" : "transparent";
-        return "-fx-background-color: " + backgroundColor + "; -fx-background-radius: 6px; "
-                + "-fx-cursor: hand;";
+        String backgroundColor = selected ? "#E8C5C8" : "transparent";
+        return "-fx-background-color: " + backgroundColor
+                + "; -fx-background-radius: 8px; -fx-cursor: hand;";
     }
 
     private void addSampleBooks() {
@@ -190,24 +199,38 @@ public class App extends Application {
     }
 
     private BorderPane createMainContent(Stage ownerStage) {
-        Label heading = new Label("My Books");
+        Label heading = new Label("My Books ♡");
         heading.setStyle(
-                "-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #24344d;");
+        "-fx-font-family: 'Georgia'; "
+        + "-fx-font-size: 27px; "
+        + "-fx-font-weight: bold; "
+        + "-fx-text-fill: #743F50;");
 
         searchField = new TextField();
         searchField.setPromptText("Search your books...");
         searchField.setPrefWidth(260);
         searchField.setStyle(
-                "-fx-background-color: white; -fx-border-color: #d9e0e9; -fx-border-radius: 6px; "
-                        + "-fx-background-radius: 6px; -fx-padding: 10px 12px; -fx-font-size: 13px;");
+        "-fx-background-color: #FFF9F2; "
+        + "-fx-border-color: #D8C8B4; "
+        + "-fx-border-radius: 10px; "
+        + "-fx-background-radius: 10px; "
+        + "-fx-padding: 11px 14px; "
+        + "-fx-font-family: 'Georgia'; "
+        + "-fx-font-size: 13px; "
+        + "-fx-text-fill: #743F50;");
         searchField.textProperty().addListener(
                 (observable, oldValue, newValue) -> refreshBookList(newValue));
 
         Button addButton = new Button("+ Add");
         addButton.setStyle(
-                "-fx-background-color: #22a06b; -fx-text-fill: white; -fx-font-size: 14px; "
-                        + "-fx-font-weight: bold; -fx-background-radius: 6px; -fx-padding: 10px 18px; "
-                        + "-fx-cursor: hand;");
+        "-fx-background-color: #B9878A; "
+        + "-fx-text-fill: #FFF9F2; "
+        + "-fx-font-family: 'Georgia'; "
+        + "-fx-font-size: 14px; "
+        + "-fx-font-weight: bold; "
+        + "-fx-background-radius: 10px; "
+        + "-fx-padding: 11px 20px; "
+        + "-fx-cursor: hand;");
         addButton.setOnAction(event -> showAddBookDialog(ownerStage));
 
         HBox actions = new HBox(12, searchField, addButton);
@@ -252,6 +275,10 @@ public class App extends Application {
         dialog.initOwner(ownerStage);
         dialog.setTitle("Add a Book");
         dialog.setHeaderText("Enter the details for your book.");
+        dialog.getDialogPane().setStyle(
+        "-fx-background-color: #F5EBDD; "
+        + "-fx-border-color: #D8C8B4; "
+        + "-fx-border-width: 2px;");
 
         ButtonType addButtonType = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(addButtonType, ButtonType.CANCEL);
@@ -265,15 +292,42 @@ public class App extends Application {
         statusBox.setValue(Book.WANT_TO_READ);
         statusBox.setMaxWidth(Double.MAX_VALUE);
 
+        String fieldStyle =
+        "-fx-background-color: #FFF9F2; "
+        + "-fx-border-color: #D8C8B4; "
+        + "-fx-border-radius: 8px; "
+        + "-fx-background-radius: 8px; "
+        + "-fx-padding: 9px; "
+        + "-fx-font-family: 'Georgia'; "
+        + "-fx-text-fill: #743F50;";
+
+titleField.setStyle(fieldStyle);
+authorField.setStyle(fieldStyle);
+statusBox.setStyle(fieldStyle);
+
         Label errorLabel = new Label();
         errorLabel.setStyle("-fx-text-fill: #c62828; -fx-font-size: 12px;");
         errorLabel.setWrapText(true);
 
-        VBox form = new VBox(10,
-                new Label("Title"), titleField,
-                new Label("Author"), authorField,
-                new Label("Reading status"), statusBox,
-                errorLabel);
+        Label titleLabel = new Label("Title");
+Label authorLabel = new Label("Author");
+Label statusLabel = new Label("Reading status");
+
+String labelStyle =
+        "-fx-font-family: 'Georgia'; "
+        + "-fx-font-size: 14px; "
+        + "-fx-font-weight: bold; "
+        + "-fx-text-fill: #743F50;";
+
+titleLabel.setStyle(labelStyle);
+authorLabel.setStyle(labelStyle);
+statusLabel.setStyle(labelStyle);
+
+VBox form = new VBox(10,
+        titleLabel, titleField,
+        authorLabel, authorField,
+        statusLabel, statusBox,
+        errorLabel);
         form.setPadding(new Insets(8, 4, 4, 4));
         form.setPrefWidth(340);
         dialog.getDialogPane().setContent(form);
@@ -299,6 +353,21 @@ public class App extends Application {
                 } else {
                     errorLabel.setText("");
                 }
+                addDialogButton.setStyle(
+        "-fx-background-color: #B9878A; "
+        + "-fx-text-fill: white; "
+        + "-fx-font-family: 'Georgia'; "
+        + "-fx-font-weight: bold; "
+        + "-fx-background-radius: 8px;");
+
+Button cancelDialogButton =
+        (Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL);
+
+cancelDialogButton.setStyle(
+        "-fx-background-color: #D8C8B4; "
+        + "-fx-text-fill: #743F50; "
+        + "-fx-font-family: 'Georgia'; "
+        + "-fx-background-radius: 8px;");
             });
         });
 
@@ -312,10 +381,14 @@ public class App extends Application {
 
     private HBox createBookRow(Book book) {
         Label title = new Label(book.getTitle());
-        title.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #24344d;");
+        title.setStyle(
+             "-fx-font-family: 'Georgia'; -fx-font-size: 17px; "
+             + "-fx-font-weight: bold; -fx-text-fill: #743F50;");
 
         Label author = new Label(book.getAuthor());
-        author.setStyle("-fx-font-size: 13px; -fx-text-fill: #758198;");
+        author.setStyle(
+        "-fx-font-family: 'Georgia'; -fx-font-size: 13px; "
+        + "-fx-text-fill: #9B777A;");
 
         VBox details = new VBox(5, title, author);
         HBox row = new HBox(16, details, spacer(), createStatusSelector(book));
@@ -323,8 +396,11 @@ public class App extends Application {
         row.setPadding(new Insets(14, 16, 14, 16));
         row.setMaxWidth(Double.MAX_VALUE);
         row.setStyle(
-                "-fx-background-color: #ffffff; -fx-border-color: #e4e9f0; -fx-border-radius: 7px; "
-                        + "-fx-background-radius: 7px;");
+        "-fx-background-color: #FFF9F2; "
+        + "-fx-border-color: #D8C8B4; "
+        + "-fx-border-width: 1px; "
+        + "-fx-border-radius: 10px; "
+        + "-fx-background-radius: 10px;");
         return row;
     }
 
@@ -351,22 +427,22 @@ public class App extends Application {
         return statusSelector;
     }
 
-    private String statusColor(String status) {
-        switch (status) {
-            case Book.CURRENTLY_READING:
-                return "#3b82f6";
-            case Book.WANT_TO_READ:
-                return "#f59e0b";
-            case Book.COMPLETED:
-                return "#22a06b";
-            case Book.ON_HOLD:
-                return "#8b5cf6";
-            case Book.ABANDONED:
-                return "#ef6461";
-            default:
-                throw new IllegalArgumentException("Unsupported book status: " + status);
-        }
+   private String statusColor(String status) {
+    switch (status) {
+        case Book.CURRENTLY_READING:
+            return "#B9878A";
+        case Book.WANT_TO_READ:
+            return "#D8A6A8";
+        case Book.COMPLETED:
+            return "#743F50";
+        case Book.ON_HOLD:
+            return "#A88B91";
+        case Book.ABANDONED:
+            return "#8C7777";
+        default:
+            throw new IllegalArgumentException("Unsupported book status: " + status);
     }
+}
 
     private void updateBookStatus(Book book, String status) {
         bookManager.updateStatus(book, status);

@@ -22,9 +22,23 @@ public class BookStorage {
 
     private final Path filePath;
 
+    /**
+     * Creates a BookStorage instance using the specified CSV file path.
+     *
+     * @param filePath the path to the CSV file used to store books
+     */
+
     public BookStorage(Path filePath) {
         this.filePath = filePath;
     }
+
+        /**
+     * Loads books from the CSV file.
+     * Removes duplicate books and validates the CSV data.
+     *
+     * @return a list of loaded books
+     * @throws IOException if the file cannot be read or contains invalid data
+     */
 
     public List<Book> loadBooks() throws IOException {
         if (Files.notExists(filePath)) {
@@ -71,6 +85,13 @@ public class BookStorage {
         return books;
     }
 
+        /**
+     * Saves the provided books to the CSV file using UTF-8 encoding.
+     *
+     * @param books the list of books to save
+     * @throws IOException if an error occurs while writing the file
+     */
+    
     public void saveBooks(List<Book> books) throws IOException {
         try (BufferedWriter writer = Files.newBufferedWriter(
                 filePath,

@@ -1,3 +1,4 @@
+
 package com.example;
 
 import java.util.Arrays;
@@ -9,10 +10,20 @@ import java.util.Objects;
  * Represents a book with a title, author, and reading activity status.
  */
 public class Book {
+
+    /** Status indicating that the user is currently reading the book. */
     public static final String CURRENTLY_READING = "Currently Reading";
+
+    /** Status indicating that the user plans to read the book. */
     public static final String WANT_TO_READ = "Want to Read";
+
+    /** Status indicating that the user has finished the book. */
     public static final String COMPLETED = "Completed";
+
+    /** Status indicating that the user has temporarily paused the book. */
     public static final String ON_HOLD = "On Hold";
+
+    /** Status indicating that the user has stopped reading the book. */
     public static final String ABANDONED = "Abandoned";
 
     private static final List<String> ACTIVITY_STATUSES = Collections.unmodifiableList(
@@ -101,10 +112,21 @@ public class Book {
         this.activityStatus = activityStatus;
     }
 
+    /**
+     * Returns the list of supported reading activity statuses.
+     *
+     * @return an unmodifiable list of activity statuses
+     */
     static List<String> getActivityStatuses() {
         return ACTIVITY_STATUSES;
     }
 
+    /**
+     * Validates that the supplied status is supported.
+     *
+     * @param status the activity status to validate
+     * @throws IllegalArgumentException if the status is not supported
+     */
     static void validateActivityStatus(String status) {
         if (!ACTIVITY_STATUSES.contains(status)) {
             throw new IllegalArgumentException(
